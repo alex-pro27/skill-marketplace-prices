@@ -1,0 +1,26 @@
+{
+  "name": "marketplace-prices",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Price search & comparison across Avito, Ozon, Wildberries, Citilink and Yandex Market via Playwright (patchright)",
+  "scripts": {
+    "probe": "node scripts/prices.mjs probe",
+    "search": "node scripts/prices.mjs search",
+    "detail": "node scripts/prices.mjs detail",
+    "compare": "node scripts/prices.mjs compare",
+    "selftest": "node scripts/selftest.mjs",
+    "search:all": "node scripts/prices.mjs search --site all",
+    "search:avito": "node scripts/prices.mjs search --site avito",
+    "search:ozon": "node scripts/prices.mjs search --site ozon",
+    "search:wb": "node scripts/prices.mjs search --site wb",
+    "search:citilink": "node scripts/prices.mjs search --site citilink",
+    "search:yandex": "node scripts/prices.mjs search --site yandex"
+  },
+  "dependencies": {
+    "patchright": "^1.64.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
