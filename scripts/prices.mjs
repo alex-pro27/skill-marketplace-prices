@@ -447,8 +447,15 @@ async function cmdDetail(args) {
       log(`[detail] blocked: ${url} (${nav.reason})`);
     } else {
       const d = site && site.extractDetail ? await site.extractDetail(page) : await extractGenericDetail(page);
-      results.push({ ...d, site: site ? site.id : null });
-      log(`[detail] ${d.price} ₽ — ${d.title}`);
+      if (d.unavailable) {
+        // Page rendered but is not a product card (e.g. WB homepage shell for a
+        // dead/geo-blocked listing) — report it instead of returning empty data.
+        results.push({ url, site: site ? site.id : null, blocked: true, reason: d.warning || "unavailable" });
+        log(`[detail] unavailable: ${url} (${d.warning})`);
+      } else {
+        results.push({ ...d, site: site ? site.id : null });
+        log(`[detail] ${d.price != null ? `${d.price} ₽` : "price not found"} — ${d.title}`);
+      }
     }
     await sleep(delay + jitter(0, 1000));
   }
